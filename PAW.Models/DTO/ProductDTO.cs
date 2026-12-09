@@ -36,9 +36,9 @@ public class ProductDTO
             Rating = (int)(product.Rating ?? 0),
             ModifiedBy = product.ModifiedBy,
             CreatedBy = product.CreatedBy,
-            Comments = string.Empty, // Assuming comments are not present in the Product entity
-            CreatedDate = product.LastModified ?? DateTime.Now, // Assuming LastModified is used as CreatedDate
-            ModifiedDate = product.LastModified ?? DateTime.Now // Assuming LastModified is used as ModifiedDate
+            Comments = string.Empty, 
+            CreatedDate = product.LastModified ?? DateTime.Now,
+            ModifiedDate = product.LastModified ?? DateTime.Now 
         };
     }
 

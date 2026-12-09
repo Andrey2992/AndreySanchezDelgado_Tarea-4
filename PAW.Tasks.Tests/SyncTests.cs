@@ -8,7 +8,6 @@ using PAW.Tasks;
 
 namespace PAW.Tasks.Tests;
 
-// Console.SetOut cambia un recurso global: estas pruebas no deben ejecutarse en paralelo.
 [TestClass]
 [DoNotParallelize]
 public sealed class SyncTests
@@ -16,11 +15,9 @@ public sealed class SyncTests
     [TestMethod]
     public async Task Execute_ThreeIterations_WritesExpectedLinesInOrder()
     {
-        // Arrange: capturar la consola permite comprobar Execute sin modificarlo.
-        // Act
+        
         var lines = await CaptureConsoleAsync(() => Sync.Execute(3, "AAA"));
 
-        // Assert
         CollectionAssert.AreEqual(new[]
         {
             "AAA - Second 1", "AAA - Second 2", "AAA - Second 3"
