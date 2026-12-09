@@ -1,0 +1,4 @@
+GSAP 3.13.0 and ScrollTrigger, distributed by GreenSock.
+Source: official gsap package on npm (https://www.npmjs.com/package/gsap/v/3.13.0).
+License and terms: https://gsap.com/standard-license/
+Original distribution headers are preserved.

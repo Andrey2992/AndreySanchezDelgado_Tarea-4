@@ -1,0 +1,50 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173e32" />
+    <title>@ViewData["Title"] · PAW</title>
+    <link rel="icon" href="~/icons/bridge.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=general-sans@@400,500,600,700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/refinement.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/motion.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+    <aside class="sidebar">
+        <a class="brand" asp-controller="Home" asp-action="Index"><span class="brand-symbol"><img src="~/icons/bridge.svg" alt="" /></span><span>PAW<span class="brand-caption">WORKSPACE</span></span></a>
+        <button class="mobile-menu icon-button" type="button" aria-label="Abrir navegación" aria-expanded="false" aria-controls="sidebar-content"><img src="~/icons/menu.svg" alt="" /></button>
+        <div id="sidebar-content" class="sidebar-content">
+            <div class="nav-label">TU ESPACIO</div>
+            <nav class="workspace-nav" aria-label="Navegación principal">
+                <a class="@(controller == "Home" && action == "Index" ? "is-active" : "")" aria-current="@(controller == "Home" && action == "Index" ? "page" : null)" asp-controller="Home" asp-action="Index"><img src="~/icons/layout-dashboard.svg" alt="" />Inicio</a>
+                <a class="@(controller == "Sync" ? "is-active" : "")" aria-current="@(controller == "Sync" ? "page" : null)" asp-controller="Sync" asp-action="Index"><img src="~/icons/flask-conical.svg" alt="" />Laboratorio Sync<span class="nav-tag">04</span></a>
+                <a class="@(controller == "Product" ? "is-active" : "")" aria-current="@(controller == "Product" ? "page" : null)" asp-controller="Product" asp-action="Index"><img src="~/icons/package.svg" alt="" />Productos</a>
+            </nav>
+            <div class="sidebar-note"><span class="small-icon"><img src="~/icons/code-xml.svg" alt="" /></span><strong>Aprender haciendo.</strong><p>Un espacio para explorar, ejecutar y entender.</p><a asp-controller="Sync" asp-action="Index">Ir al laboratorio <img src="~/icons/arrow-right.svg" alt="" /></a></div>
+            <div class="sidebar-bottom"><span class="avatar">AS</span><div><strong>Andrey Sánchez</strong><span>Programación Avanzada Web</span></div></div>
+        </div>
+    </aside>
+    <div class="workspace">
+        <header class="topbar"><div class="breadcrumb-line">Workspace <span>/</span> <strong>@ViewData["Title"]</strong></div><div class="topbar-actions"><button id="motion-toggle" class="motion-toggle" type="button" aria-pressed="false"><span class="motion-toggle-icon" aria-hidden="true">Ⅱ</span><span class="motion-toggle-label">Pausar movimiento</span></button><span class="environment"><span></span>Entorno local</span></div></header>
+        <main id="main-content" tabindex="-1" class="page-content">@RenderBody()</main>
+        <footer class="workspace-footer"><span>PAW · Programación Avanzada Web</span><a asp-controller="Home" asp-action="Privacy">Privacidad <img src="~/icons/arrow-up-right.svg" alt="" /></a></footer>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/lib/gsap/gsap.min.js"></script>
+    <script src="~/lib/gsap/ScrollTrigger.min.js"></script>
+    <script src="~/js/motion.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

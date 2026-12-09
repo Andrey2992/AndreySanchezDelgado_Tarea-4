@@ -1,0 +1,121 @@
+/* General Sans, served by Fontshare; system fonts keep the UI usable offline. */
+:root {
+    --bg: #f3f7f3;
+    --surface: rgba(255, 255, 255, .88);
+    --ink: #172c25;
+    --muted: #566b61;
+    --border: rgba(100, 133, 111, .18);
+    --font-ui: "General Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+body { font-family: var(--font-ui); letter-spacing: -.015em; background: var(--bg); }
+button, input, select, textarea { font-family: var(--font-ui); }
+.workspace { position: relative; isolation: isolate; background: transparent; }
+.workspace::before, .workspace::after {
+    content: "";
+    position: fixed;
+    inset: -12% -8% -12% 160px;
+    pointer-events: none;
+    z-index: -1;
+}
+.workspace::before {
+    background:
+        radial-gradient(ellipse at 90% 8%, rgba(99, 204, 161, .28), transparent 45%),
+        radial-gradient(ellipse at 8% 65%, rgba(199, 222, 120, .30), transparent 43%),
+        radial-gradient(ellipse at 80% 95%, rgba(144, 198, 212, .20), transparent 47%);
+    animation: ambient-drift 24s ease-in-out infinite alternate;
+}
+.workspace::after {
+    background: radial-gradient(ellipse at 43% 20%, rgba(255, 255, 255, .85), transparent 45%),
+                radial-gradient(ellipse at 65% 70%, rgba(202, 239, 192, .22), transparent 38%);
+    animation: ambient-breathe 18s ease-in-out infinite alternate;
+}
+@keyframes ambient-drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(3%, 3%, 0) scale(1.05); }
+}
+@keyframes ambient-breathe {
+    from { opacity: .5; transform: translate3d(1%, 0, 0); }
+    to { opacity: 1; transform: translate3d(-3%, 2%, 0); }
+}
+.sidebar { background: rgba(252, 254, 250, .96); }
+.topbar { background: rgba(252, 254, 250, .66); }
+.brand { font-weight: 700; letter-spacing: -.06em; }
+.brand-caption { font-weight: 500; letter-spacing: .26em; }
+.workspace-nav a { font-size: 14px; font-weight: 500; }
+.workspace-nav .is-active { background: #e5eedb; }
+.sidebar-bottom div>span { font-size: 10px; }
+.sidebar-note p { font-size: 13px; }
+.page-heading { margin-bottom: 32px; }
+.eyebrow { font-size: 10px; letter-spacing: .17em; font-weight: 600; }
+h1 { font-size: clamp(32px, 3vw, 44px); font-weight: 600; letter-spacing: -.055em; line-height: 1.1; margin-bottom: 14px; }
+.page-heading p { font-size: 15px; letter-spacing: -.015em; line-height: 1.7; }
+.outline-badge { background: rgba(255, 255, 255, .6); border-radius: 24px; padding: 10px 15px; }
+.home-hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; background: #173f32; padding: 44px; border: 1px solid rgba(36, 77, 62, .3); box-shadow: 0 18px 50px -35px #163d3270; }
+.home-hero::before {
+    content: ""; position: absolute; inset: -30%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at 75% 25%, rgba(150, 201, 115, .25), transparent 45%),
+                radial-gradient(ellipse at 20% 80%, rgba(33, 116, 101, .65), transparent 45%);
+    animation: ambient-drift 24s ease-in-out infinite alternate-reverse;
+}
+.home-hero h2 { font-size: clamp(38px, 3.8vw, 54px); line-height: 1.07; letter-spacing: -.055em; font-weight: 600; margin: 22px 0; }
+.home-hero p { font-size: 14px; line-height: 1.8; max-width: 380px; }
+.home-hero .banner-label { font-size: 9px; letter-spacing: .14em; }
+.hero-code { background: rgba(18, 48, 36, .75); border-color: #658066; border-radius: 14px; transform: rotate(-2deg); }
+.hero-code pre { font-size: 12px; line-height: 2; }
+.btn { font-weight: 600; font-size: 13px; border-radius: 10px; min-height: 46px; }
+.btn-lime { box-shadow: 0 3px 12px #0e2c2422; padding: 13px 19px; }
+.section-heading h2 { font-size: 20px; font-weight: 600; letter-spacing: -.035em; }
+.section-heading>span { font-size: 12px; }
+.module-card, .panel, .exchange-rate-card { background: var(--surface); border-radius: 16px; box-shadow: 0 8px 30px -24px rgba(35, 70, 45, .3); }
+.module-card h3 { font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
+.module-card p { font-size: 13px; line-height: 1.75; }
+.module-link { font-size: 12px; }
+.module-icon { border-radius: 12px; }
+.learning-strip { background: rgba(250, 253, 246, .76); border-radius: 14px; }
+.learning-strip p { font-size: 12px; }
+.home-learning h2 { font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+.exchange-rate-content { font-size: 12px; }
+.exchange-rate-header { font-size: 14px; }
+.lab-banner { background: linear-gradient(115deg, rgba(225, 237, 207, .9), rgba(217, 237, 221, .7)); border-radius: 16px; }
+.banner-copy h2 { font-size: 28px; font-weight: 600; letter-spacing: -.04em; }
+.banner-copy p { font-size: 14px; }
+.banner-label { font-weight: 600; }
+.panel-heading h2 { font-size: 17px; font-weight: 600; letter-spacing: -.03em; }
+.panel-heading p { font-size: 12px; }
+.field label, .mode-field legend { font-size: 13px; }
+.field input { font-size: 15px; border-radius: 9px; }
+.field>small { font-size: 11px; }
+.mode-option strong { font-size: 12px; font-weight: 600; }
+.mode-option small { font-size: 10px; }
+.mode-option>span { border-radius: 11px; }
+.result-meta>span { font-size: 11px; }
+.result-meta strong { font-size: 13px; }
+.status-badge { font-size: 10px; border-radius: 20px; padding: 6px 10px; }
+.console { border-radius: 12px; }
+.result-note { font-size: 11px; }
+.form-note { font-size: 10px; }
+.mini-label { font-size: 9px; }
+@media (max-width: 1200px) {
+    .home-hero { padding: 32px; }
+    .hero-code pre { font-size: 11px; }
+}
+@media (max-width: 650px) {
+    .workspace::before, .workspace::after { inset: -5% -25%; }
+    .home-hero { padding: 28px; border-radius: 18px; }
+    .home-hero h2 { font-size: 40px; }
+    .home-hero p, .page-heading p { font-size: 14px; }
+    h1 { font-size: 32px; }
+    .page-heading { flex-wrap: wrap; gap: 12px; }
+    .page-heading>div { flex: 1 1 240px; }
+    .outline-badge { margin-top: 0; font-size: 10px; padding: 8px 12px; }
+    .banner-copy h2 { font-size: 27px; }
+    .banner-copy p { font-size: 13px; }
+    .panel-heading h2 { font-size: 16px; }
+    .field input { font-size: 16px; }
+    .module-card p { font-size: 13px; }
+    .result-heading { gap: 15px; }
+    .workspace::before, .workspace::after { animation-duration: 30s; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .workspace::before, .workspace::after, .home-hero::before { animation: none; transform: none; }
+}

@@ -1,0 +1,41 @@
+@{ ViewData["Title"] = "Inicio"; }
+<div class="page-heading"><div><div class="eyebrow">TU ESPACIO DE APRENDIZAJE</div><h1>De la idea al código<span>.</span></h1></div><span class="outline-badge">PAW Workspace</span></div>
+
+<section class="motion-hero" aria-labelledby="hero-title">
+    <div class="hero-atmosphere" aria-hidden="true"><div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div><div class="hero-grid"></div></div>
+    <div class="hero-story">
+        <span class="hero-kicker"><span></span>UN ESPACIO PARA EXPERIMENTAR</span>
+        <h2 id="hero-title"><span class="title-line"><span>Tu código.</span></span><span class="title-line"><span class="gradient-title">En movimiento.</span></span></h2>
+        <p>Deja que la teoría cobre vida. Explora cómo fluyen las tareas, cambia su ejecución y descubre qué pasa.</p>
+        <a class="btn btn-lime hero-cta" asp-controller="Sync" asp-action="Index">Explorar laboratorio <img src="~/icons/arrow-up-right.svg" alt="" /></a>
+    </div>
+    <div class="motion-scene">
+        <div class="scene-topline"><span class="scene-caption">VISUALIZACIÓN DEL FLUJO</span><span class="scene-live"><span></span>Interactivo</span></div>
+        <div class="scene-mode" role="group" aria-label="Modo de la visualización">
+            <span class="scene-mode-indicator" aria-hidden="true"></span>
+            <button type="button" data-flow-mode="sync" aria-pressed="false">Síncrono</button>
+            <button type="button" data-flow-mode="async" aria-pressed="true">Asíncrono</button>
+        </div>
+        <div class="scene-stage" aria-hidden="true">
+            <div class="scene-halo halo-outer"></div><div class="scene-halo halo-inner"></div>
+            <svg class="flow-art" viewBox="0 0 480 330" fill="none">
+                <path class="flow-track" d="M110 105 H145 Q170 105 170 135 V145 Q170 165 195 165 H245 M110 225 H145 Q170 225 170 195 V185 Q170 165 195 165 M285 165 H370" />
+                <path class="flow-path path-a" d="M110 105 H145 Q170 105 170 135 V145 Q170 165 195 165 H245" />
+                <path class="flow-path path-b" d="M110 225 H145 Q170 225 170 195 V185 Q170 165 195 165 H245" />
+                <path class="flow-path path-out" d="M285 165 H370" />
+                <g class="task-node node-a"><rect x="20" y="79" width="100" height="52" rx="16" /><circle cx="40" cy="105" r="4" /><text x="54" y="110">Task A</text></g>
+                <g class="task-node node-b"><rect x="20" y="199" width="100" height="52" rx="16" /><circle cx="40" cy="225" r="4" /><text x="54" y="230">Task B</text></g>
+                <g class="task-node node-out"><rect x="365" y="139" width="96" height="52" rx="16" /><path d="m382 165 5 5 9-10" /><text x="405" y="170">Listo</text></g>
+            </svg>
+            <div class="bridge-core"><img src="~/icons/bridge.svg" alt="" /><span>PAW</span></div>
+            <div class="scene-float float-top"><span class="float-symbol">↗</span>Ideas en acción</div>
+            <div class="scene-float float-bottom"><span class="float-check">✓</span>Un paso más cerca.</div>
+        </div>
+        <div class="scene-description"><span class="scene-description-dot"></span><p id="flow-explanation" role="status">Dos tareas avanzan en paralelo.</p></div>
+        <span class="scene-disclaimer">Esquema ilustrativo · Ejecuta el código en el laboratorio.</span>
+    </div>
+</section>
+
+<div class="section-heading"><h2>Continúa explorando</h2><span>Tus herramientas, en un solo lugar.</span></div>
+<div class="module-grid"><a class="module-card" asp-controller="Sync" asp-action="Index"><span class="module-icon"><img src="~/icons/flask-conical.svg" alt="" /></span><img class="module-arrow" src="~/icons/arrow-up-right.svg" alt="" /><h3>Laboratorio Sync</h3><p>Configura tareas y observa los resultados de cada ejecución.</p><span class="module-link">Empezar a experimentar</span></a><a class="module-card" asp-controller="Product" asp-action="Index"><span class="module-icon"><img src="~/icons/package.svg" alt="" /></span><img class="module-arrow" src="~/icons/arrow-up-right.svg" alt="" /><h3>Productos</h3><p>Consulta el catálogo y la información de tus productos.</p><span class="module-link">Explorar catálogo</span></a></div>
+<div class="home-bottom"><div class="learning-strip home-learning"><img src="~/icons/bridge.svg" alt="" /><div><h2>Construye conexiones.</h2><p>Cada ejemplo es un puente entre la teoría y la práctica.</p></div></div></div>

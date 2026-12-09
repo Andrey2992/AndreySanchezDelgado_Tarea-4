@@ -1,0 +1,33 @@
+@model PAW.Web.Models.SyncDemoViewModel
+@{
+    ViewData["Title"] = "Laboratorio Sync";
+}
+<div class="page-heading"><div><div class="eyebrow">EXPLORA · EJECUTA · OBSERVA</div><h1>Laboratorio Sync<span>.</span></h1><p>La asincronía se entiende mejor cuando la ves en acción.</p></div><span class="outline-badge"><img src="~/icons/flask-conical.svg" alt="" />Tarea 04</span></div>
+<section class="lab-banner" aria-label="Acerca del laboratorio"><div class="banner-copy"><span class="banner-label">UN CONCEPTO, DOS FORMAS DE EJECUTARLO</span><h2>Elige cómo fluye tu código.</h2><p>Configura una tarea, cambia el modo y explora su resultado.</p></div><div class="flow-diagram" aria-hidden="true"><div><span>A</span><i></i><i></i><i></i></div><div><span>B</span><i></i><i></i><i></i></div><small>SYNC / ASYNC</small></div></section>
+<div class="lab-grid">
+    <section class="panel config-panel" aria-labelledby="config-title">
+        <div class="panel-heading"><span class="step-number">01</span><div><h2 id="config-title">Configura tu ejecución</h2><p>Ajusta los parámetros del ejemplo.</p></div></div>
+        <form asp-controller="Sync" asp-action="Index" method="get" id="sync-form">
+            <div class="field"><label for="count">Cantidad de elementos <span>0–100</span></label><input id="count" name="count" type="number" min="0" max="100" value="@Model.Count" required aria-describedby="count-help" /><small id="count-help">Número de elementos que se van a generar.</small></div>
+            <div class="field"><label for="identifier">Identificador</label><input id="identifier" name="identifier" type="text" maxlength="20" value="@Model.Identifier" required pattern=".*\S.*" aria-describedby="identifier-help" /><small id="identifier-help">Una etiqueta para reconocer tus resultados.</small></div>
+            <fieldset class="mode-field"><legend>Modo de ejecución</legend><div class="mode-options">
+                <label class="mode-option"><input type="radio" name="runSynchronously" value="false" checked="@(!Model.RunSynchronously)" /><span><img src="~/icons/zap.svg" alt="" /><strong>Asíncrono</strong><small>Usa await</small></span></label>
+                <label class="mode-option"><input type="radio" name="runSynchronously" value="true" checked="@(Model.RunSynchronously)" /><span><img src="~/icons/layers.svg" alt="" /><strong>Síncrono</strong><small>Espera directa</small></span></label>
+            </div></fieldset>
+            <button class="btn btn-primary run-button" type="submit"><img src="~/icons/play.svg" alt="" /><span>Ejecutar ejemplo</span><img class="button-arrow" src="~/icons/arrow-right.svg" alt="" /></button>
+            <p class="form-note"><img src="~/icons/shield-check.svg" alt="" />Puedes repetirlo con otros parámetros.</p>
+        </form>
+    </section>
+    <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="result-heading"><div class="panel-heading"><span class="step-number">02</span><div><h2 id="results-title">Resultado de ejecución</h2><p>La salida de tu último ejemplo.</p></div></div><span class="status-badge @(Model.Error is not null ? "error-badge" : "")">@(Model.Error is null ? "Completado" : "Revisa los datos")</span></div>
+        <div class="result-meta"><span>Modo <strong>@(Model.RunSynchronously ? "Síncrono" : "Asíncrono")</strong></span><span>Elementos <strong>@Model.Lines.Count.ToString("D2")</strong></span><span>Identificador <strong class="identifier-value">@Model.Identifier</strong></span></div>
+        <div class="console"><div class="console-toolbar"><span><img src="~/icons/terminal.svg" alt="" />Salida de Sync</span><button id="copy-output" class="console-copy" type="button" disabled="@(Model.Error is not null || Model.Lines.Count == 0)"><img src="~/icons/copy.svg" alt="" /><span>Copiar</span></button></div>
+            @if (Model.Error is not null) { <div class="console-message console-error" role="alert">@Model.Error</div> }
+            else if (Model.Lines.Count == 0) { <div class="console-message"><img src="~/icons/terminal.svg" alt="" /><strong>Sin elementos por mostrar</strong><p>Prueba una cantidad mayor que cero.</p></div> }
+            else { <ol class="console-lines" id="sync-output" aria-label="Elementos generados">@foreach (var line in Model.Lines) { <li><code>@line</code></li> }</ol> }
+            <div class="console-footer"><span class="console-dot"></span>@(Model.Error is null ? "Ejecución finalizada" : "No se ejecutó el ejemplo")<span class="console-language">C#</span></div>
+        </div>
+        <p class="result-note" id="copy-status" role="status">Ambos modos llaman ExecuteItems: uno usa await y el otro bloquea hasta terminar.</p>
+    </section>
+</div>
+<section class="learning-strip" aria-label="Guía de los modos"><div class="learning-title"><img src="~/icons/code-xml.svg" alt="" /><strong>Entiende el flujo</strong></div><div><span class="mini-label">SÍNCRONO</span><p>La llamada espera a que termine el trabajo.</p></div><div><span class="mini-label">ASÍNCRONO</span><p>Devuelve una tarea que se puede esperar con <code>await</code>.</p></div></section>
