@@ -10,15 +10,15 @@ Como complemento, agregué un **frontend en PAW.Web** para que la presentación 
 
 ## Abrir la solución
 
-1. Clona o descarga este repositorio. Si descargas un ZIP, extráelo primero.
+1. Clone el repo. Si descargas un ZIP, extráelo primero.
 2. Abre Visual Studio y selecciona **Abrir un proyecto o una solución**.
 3. Selecciona el archivo **PAW.sln** de la carpeta del proyecto.
-4. Espera a que se restauren los paquetes NuGet. Si hace falta, haz clic derecho sobre la solución y selecciona **Restaurar paquetes NuGet**.
+4. Luego espere a que se restauren los paquetes NuGet. Si hace falta, haz clic derecho sobre la solución y selecciona **Restaurar paquetes NuGet**.
 
 ## Correr las pruebas de la tarea
 
-1. Ve a **Prueba → Explorador de pruebas**.
-2. Pulsa **Ejecutar todas las pruebas**.
+1. Primero se va a **Prueba → Explorador de pruebas**.
+2. Luego Pulsa **Ejecutar todas las pruebas**.
 3. Deben aparecer **15 pruebas aprobadas en verde**.
 
 El archivo de las pruebas es **PAW.Tasks.Tests/SyncTests.cs**. Se comprueban el formato y el orden de los resultados, los identificadores, los casos sin iteraciones y el comportamiento de los tres métodos. La prueba del límite de `ExecuteEval` realiza 100000001 iteraciones y tarda varios segundos.
@@ -29,11 +29,11 @@ El archivo de las pruebas es **PAW.Tasks.Tests/SyncTests.cs**. Se comprueban el 
 2. Selecciona **Establecer como proyecto de inicio**.
 3. Presiona **Ctrl + F5**.
 
-Se muestran líneas como `AAA - Second 1` y los resultados de los tres métodos. Las líneas de las tareas concurrentes pueden aparecer intercaladas.
+Se deberia de mostrar líneas como `AAA - Second 1` y los resultados de los tres métodos. 
 
 ## Ver el ejemplo en el navegador
 
-1. Establece **PAW.Web** como proyecto de inicio.
+1. Establecerlo como principal **PAW.Web** como proyecto de inicio.
 2. Selecciona el perfil **http** junto al botón verde de ejecutar.
 3. Presiona **Ctrl + F5**.
 4. Entra a **http://localhost:5252/Sync**.
@@ -53,13 +53,12 @@ Si aparece **address already in use**, cierra la otra ejecución de PAW.Web ante
 
 ## Probar PAW.API
 
-1. Establece **PAW.API** como proyecto de inicio y selecciona **http**.
-2. Ejecuta con **Ctrl + F5** y abre **http://localhost:5146/swagger**.
+1. Se establece **PAW.API** como proyecto de inicio y selecciona **http**.
+2. Luego de eso se ejecuta con **Ctrl + F5** y abre **http://localhost:5146/swagger**.
 3. En la sección **Sync**, prueba `GET /api/sync/items` con `count=3` e `identifier=AAA`.
 
 La respuesta debe contener las tres cadenas del ejemplo anterior. `GET /api/sync/execute` ejecuta el método que escribe en la consola del servidor y devuelve una confirmación.
 
 ## Alcance de la tarea
 
-Las pruebas de `Sync`, la consola y el laboratorio web funcionan sin una base de datos. El módulo **Productos**, conservado de las prácticas anteriores, requiere su propia base de datos SQL Server y la configuración correspondiente; no es necesario para comprobar la Tarea 4.
-
+Las pruebas de `Sync`, la consola y el laboratorio web funcionan sin una base de datos. El módulo **Productos**, es de tareas anteriores pero ahi se me quedo jaja
